@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Shift Tracker">
+  <title>Shift Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Mobile Shift Tracker</p>
+        <h1>Floor Pulse</h1>
+      </div>
+      <button id="installBtn" class="ghost-btn" type="button" hidden>Install</button>
+    </header>
+
+    <section class="toolbar">
+      <button id="addEmployeeBtn" class="primary-btn" type="button">Add Employee</button>
+    </section>
+
+    <section id="statusSummary" class="status-summary" aria-label="Status filters"></section>
+
+    <section id="employeeList" class="employee-list" aria-live="polite"></section>
+    <p id="emptyState" class="empty-state">No employees yet. Tap Add Employee to get started.</p>
+  </main>
+
+  <dialog id="employeeDialog" class="employee-dialog">
+    <form id="employeeForm" class="employee-form" method="dialog">
+      <h2 id="dialogTitle">Add Employee</h2>
+
+      <label class="form-field full">
+        <span>Name</span>
+        <input id="employeeName" name="name" type="text" autocomplete="name" maxlength="60" required>
+      </label>
+
+      <label class="form-field-checkbox">
+        <input id="isMinor" name="isMinor" type="checkbox">
+        <span>Minor (under 18)</span>
+      </label>
+
+      <div class="form-grid">
+        <label class="form-field">
+          <span>Shift Start</span>
+          <input id="shiftStart" name="shiftStart" type="time">
+        </label>
+        <label class="form-field">
+          <span>Shift End</span>
+          <input id="shiftEnd" name="shiftEnd" type="time">
+        </label>
+        <label class="form-field">
+          <span>1st Break</span>
+          <input id="break1" name="break1" type="time">
+        </label>
+        <label class="form-field">
+          <span>Lunch</span>
+          <input id="lunch" name="lunch" type="time">
+        </label>
+        <label class="form-field full">
+          <span>2nd Break</span>
+          <input id="break2" name="break2" type="time">
+        </label>
+      </div>
+
+      <div class="dialog-actions">
+        <button id="deleteEmployeeBtn" class="danger-btn" type="button" hidden>Delete</button>
+        <button id="cancelBtn" class="ghost-btn" type="button">Cancel</button>
+        <button class="primary-btn" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="employeeCardTemplate">
+    <article class="employee-card">
+      <div class="card-head">
+        <div class="name-row">
+          <h2 class="employee-name"></h2>
+          <span class="minor-badge" hidden>Minor</span>
+          <p class="shift-window"></p>
+        </div>
+        <select class="status-select" aria-label="Employee status"></select>
+        <button class="edit-link" type="button">Edit</button>
+      </div>
+      <div class="phase-track" aria-label="Break and lunch progress"></div>
+    </article>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
